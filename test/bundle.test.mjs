@@ -5,7 +5,7 @@ import test from 'node:test'
 
 // A tiny DOM substitute for the bundled controls. No browser or network is
 // involved. The caller advances one simulated animation frame at a time.
-test('self-contained lab responds to controls and releases its last clock', () => {
+function loadLab(hash = '') {
   const html = readFileSync('index.html','utf8')
   assert.doesNotMatch(html,/<script[^>]+src=|<link[^>]*stylesheet|@import|url\(http/)
   const code = html.split('<script>')[1].split('</script>')[0]
@@ -31,7 +31,35 @@ test('self-contained lab responds to controls and releases its last clock', () =
   const world={window:el(),performance:{now:()=>now},console,setTimeout,clearTimeout,
    requestAnimationFrame:f=>{frames.set(++id,f);return id},cancelAnimationFrame:i=>frames.delete(i),
    document:{querySelector:q=>dom[q.slice(1)],createElement:el}}
+  world.window.location = { hash }
   runInNewContext(code,world)
+  return { children, dom, world, frames, draw }
+}
+
+test('all five direct links select the right experiment on first load and on navigation', () => {
+  const routes = ['replacement', 'reversal', 'magic-move', 'recursion', 'evaluation']
+  for (const [i,slug] of routes.entries()) {
+    const { world, dom, children, frames } = loadLab('#' + slug)
+    assert.equal(children[i]['aria-pressed'],'true')
+    assert.match(dom.count.textContent, new RegExp('Experiment 0' + (i + 1)))
+    dom.play.click()
+    assert.equal(frames.size, 1)
+    const j = (i+1)%routes.length
+    world.window.location.hash = '#' + routes[j]
+    world.window.dispatchEvent(new Event('hashchange'))
+    assert.equal(frames.size, 0)
+    assert.equal(children[j]['aria-pressed'],'true')
+    children[i].click()
+    assert.equal(world.window.location.hash, '#' + slug)
+    world.window.dispatchEvent(new Event('pagehide'))
+  }
+  const fallback = loadLab('#unknown')
+  assert.equal(fallback.children[0]['aria-pressed'],'true')
+  fallback.world.window.dispatchEvent(new Event('pagehide'))
+})
+
+test('self-contained lab responds to controls and releases its last clock', () => {
+  const { children, dom, world, frames, draw } = loadLab()
   const {play,scrub,step,reset,speed,drawing,elapsed}=dom
   assert.equal(children.length,5)
   assert.match(drawing.innerHTML,/236 × 236/)

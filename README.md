@@ -6,7 +6,7 @@
 
 Can we express the ideas behind Rhombus Pict in RxJS? **Yes.** Think of a fish, a school of fish and a school inside a tank. Each result is still a picture. The same functional idea runs through RxJS. After we transform or combine Observable sequences, we have another Observable sequence we can use in the next computation.
 
-[Read the analysis](docs/pict-and-rxjs.md) · [Compare Pict and TypeScript](docs/pict-reference.md) · [Study the source](src) · [Inspect the tests](test)
+[Open the RxJS Animation Lab](https://netxpert.ch/rxjs-animations/) · [Read the analysis](docs/pict-and-rxjs.md) · [Compare Pict and TypeScript](docs/pict-reference.md) · [Study the source](src) · [Inspect the tests](test)
 
 ## Essential Statement
 
@@ -26,7 +26,9 @@ If we remember the original measurement, the tank stays **184 × 112** and the s
 
 ## Run the lab
 
-[Download index.html](https://raw.githubusercontent.com/hansschenker/rxjs-animations/main/index.html) and open the saved file in a browser. The lab includes RxJS and all drawings. Playback works offline. The reference links use the internet.
+[Open all five experiments in your browser](https://netxpert.ch/rxjs-animations/). Select an experiment and copy the address to share that exact example.
+
+For offline use, [download index.html](https://raw.githubusercontent.com/hansschenker/rxjs-animations/main/index.html) and open the saved file in a browser. The lab includes RxJS and all drawings. Playback works offline. The reference links use the internet.
 
 The first view shows the result. Press **Replay** to see how it happened. **Step** runs one epoch and waits. Drag the slider to examine a frame, or choose a slower speed. Choose any of the five experiment names to change scenes.
 
@@ -46,11 +48,11 @@ The build bundles [the player controls](src/lab.ts), [experiments](src/experimen
 
 | Experiment | Try this | Principle |
 | --- | --- | --- |
-| 01 · Replacement | Compare the two tanks while the urchin grows. | A dependent measurement can be recomputed. |
-| 02 · Reversal | Step forward. Wait. Step again. | Time belongs to the description. The presenter decides when to advance. |
-| 03 · Magic Move | Follow the orange and green leaders through three layouts. | A stable key connects two appearances of the same fish. |
-| 04 · Recursion | Predict how many fish appear after four replacements. | One picture can be reused inside its own next arrangement. |
-| 05 · Evaluation | Follow the highlighted expression as it becomes a picture. | A calculation can itself be a source of animation steps. |
+| [01 · Replacement](https://netxpert.ch/rxjs-animations/#replacement) | Compare the two tanks while the urchin grows. | A dependent measurement can be recomputed. |
+| [02 · Reversal](https://netxpert.ch/rxjs-animations/#reversal) | Step forward. Wait. Step again. | Time belongs to the description. The presenter decides when to advance. |
+| [03 · Magic Move](https://netxpert.ch/rxjs-animations/#magic-move) | Follow the orange and green leaders through three layouts. | A stable key connects two appearances of the same fish. |
+| [04 · Recursion](https://netxpert.ch/rxjs-animations/#recursion) | Predict how many fish appear after four replacements. | One picture can be reused inside its own next arrangement. |
+| [05 · Evaluation](https://netxpert.ch/rxjs-animations/#evaluation) | Follow the highlighted expression as it becomes a picture. | A calculation can itself be a source of animation steps. |
 
 ## Read the program
 

@@ -14,6 +14,8 @@ const stage = element<SVGGElement>('drawing')
 const video = element<HTMLAnchorElement>('video')
 const two = (n: number) => String(n).padStart(2, '0')
 const timecode = (s: number) => Math.floor(s/60) + ':' + two(s % 60)
+const fragments = ['#replacement', '#reversal', '#magic-move', '#recursion', '#evaluation']
+const fromLocation = () => Math.max(0, fragments.indexOf(window.location.hash))
 const nav = experiments.map(({title},i) => {
   const button = document.createElement('button')
   button.innerHTML = `<span>${two(i + 1)}</span>${title}`
@@ -38,6 +40,7 @@ const resume = (): Cue => finished() ? start :
 
 function select(i: number) {
   lesson = experiments[i]
+  document.title = lesson.title + ' · RxJS Animation Lab'
   nav.forEach((b,j) => b.setAttribute('aria-pressed', String(i === j)))
   element('count').textContent = 'Experiment ' + two(i + 1) + ' / ' + two(nav.length)
   element('question').textContent = lesson.question
@@ -65,7 +68,14 @@ lifetime.add(ticks$.subscribe(tick => {
   play.textContent = running ? 'Ⅱ  Pause' : finished() ? '↻  Replay' : '▶  Play'
 }))
 const events$ = merge(
-  ...nav.map((button,i) => fromEvent(button, 'click').pipe(map(() => () => select(i)))),
+  ...nav.map((button,i) => fromEvent(button, 'click').pipe(map(() => () => {
+    select(i)
+    if (window.location.hash !== fragments[i]) window.location.hash = fragments[i]
+  }))),
+  fromEvent(window, 'hashchange').pipe(map(() => () => {
+    const i = fromLocation()
+    if (experiments[i] !== lesson) select(i)
+  })),
   fromEvent(play,'click').pipe(map(() => () =>
     current.running ? issue('stop',current) : issue('play',resume()))),
   fromEvent(step,'click').pipe(map(() => () => issue('step',resume()))),
@@ -84,4 +94,4 @@ lifetime.add(fromEvent<PageTransitionEvent>(window,'pagehide').subscribe(e => {
   if (e.persisted) issue('stop',current)
   else lifetime.unsubscribe()
 }))
-select(0)
+select(fromLocation())
