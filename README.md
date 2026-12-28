@@ -8,6 +8,12 @@ Can we express the ideas behind Rhombus Pict in RxJS? **Yes.** Think of a fish, 
 
 [Read the analysis](docs/pict-and-rxjs.md) · [Compare Pict and TypeScript](docs/pict-reference.md) · [Study the source](src) · [Inspect the tests](test)
 
+## Essential Statement
+
+> Pict is a DSL for composing pictures.  
+> RxJS is a DSL for composing reactive computations.  
+> Together, they allow us to describe pictures whose composition evolves over time.
+
 ## Start with a prediction
 
 Put a 144 × 72 fish in a tank with a margin of 20 on every side. Replace the fish with a 196 × 196 sea urchin. How large is the tank now?
