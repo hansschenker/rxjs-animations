@@ -16,6 +16,26 @@ If we remember the original measurement, the tank stays **184 × 112** and the s
 
 > A picture describes what to draw at a given moment. Its dependencies explain what to rebuild after a change. RxJS decides which moments reach the screen.
 
+![The same urchin in the fixed and adaptive tanks](docs/tanks.svg)
+
+## Run the lab
+
+[Download index.html](https://raw.githubusercontent.com/hansschenker/rxjs-animations/main/index.html) and open the saved file in a browser. The lab includes RxJS and all drawings. Playback works offline. The reference links use the internet.
+
+The first view shows the result. Press **Replay** to see how it happened. **Step** runs one epoch and waits. Drag the slider to examine a frame, or choose a slower speed. Choose any of the five experiment names to change scenes.
+
+To change the source, use Node.js 20 or later in the repository root.
+
+```bash
+npm install
+npm test
+npm run build
+```
+
+The test command checks the picture rules, the RxJS player, and the bundled controls with a simulated DOM and frame clock. It does not run a visual browser test.
+
+The build bundles [the player controls](src/lab.ts), [experiments](src/experiments.ts), [styles](src/lab.css) and [HTML](src/lab.html) into `index.html`. The third-party license notices are included at the end of that file.
+
 ## Five experiments
 
 | Experiment | Try this | Principle |

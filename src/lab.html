@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pictures over time · RxJS Animations</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><svg width="45" height="30" viewBox="0 0 45 30" aria-hidden="true">
+      <path d="M0 6L15 15 0 24 4 15Z" fill="#ee654f"/><ellipse cx="27" cy="15" rx="17" ry="12" fill="#ee654f"/>
+      <path d="M20 5Q11 16 20 25M25 4Q16 16 25 26" stroke="#952b31" stroke-width="2.5" fill="none" opacity=".5"/><circle cx="35" cy="13" r="2.6" fill="#102b40"/>
+    </svg> RXJS ANIMATIONS</div>
+    <a href="https://github.com/hansschenker/rxjs-animations" target="_blank" rel="noopener">View source ↗</a>
+  </header>
+  <h1>Pictures over time</h1>
+  <p class="sub">Compose a picture, change one part and see what follows.</p>
+  <nav aria-label="Experiment" id="tabs"></nav>
+  <div class="spread">
+    <section class="screen" aria-label="Animation player">
+      <svg viewBox="-410 -210 820 420" id="stage" role="img" aria-labelledby="desc">
+        <title id="desc">Two tanks with different sizing rules</title>
+        <defs>
+          <radialGradient id="water" cx="46%" cy="-25%" r="120%">
+            <stop stop-color="#206579"/><stop offset=".63" stop-color="#0b3950"/><stop offset="1" stop-color="#08293e"/>
+          </radialGradient>
+          <g id="kelp" stroke="none">
+            <path d="M0 0 Q-43 -48 -29 -94 Q6 -72 0 0M3 0 Q-14 -80 24 -135 Q37 -64 3 0M9 0 Q25 -75 64 -70 Q48 -14 9 0"/>
+          </g>
+        </defs>
+        <rect x="-410" y="-210" width="820" height="420" fill="url(#water)"/>
+        <g fill="none" stroke="#c5feff" opacity=".18" stroke-width="1.5">
+          <circle cx="-360" cy="6" r="9"/><circle cx="-340" cy="-21" r="5"/><circle cx="-352" cy="-40" r="3"/>
+          <circle cx="354" cy="-74" r="6"/><circle cx="375" cy="-107" r="11"/><circle cx="360" cy="-132" r="3"/>
+        </g>
+        <path d="M-410 151 Q-326 201 -184 192 T169 195 Q310 205 410 171V210H-410Z" fill="#061f34" opacity=".6"/>
+        <g fill="#2b7e81" opacity=".55"><use href="#kelp" transform="translate(-392 227)"/><use href="#kelp" transform="translate(377 226) scale(-.86 .86)"/></g>
+        <g fill="#156270"><use href="#kelp" transform="translate(-350 234) scale(.62)"/><use href="#kelp" transform="translate(409 228) scale(-1 1.2)"/></g>
+        <g id="drawing"></g>
+      </svg>
+      <div class="transport">
+        <div class="read"><span id="cue"></span><span id="elapsed"></span></div>
+        <input type="range" min="0" max="10000" value="0" step="1" id="scrub" aria-label="Seek through animation">
+        <div class="buttons">
+          <button id="play"></button>
+          <button id="step" title="Advance one epoch">Step ▸</button>
+          <button id="reset" title="Reset to first picture">↺ Reset</button>
+          <select aria-label="Playback speed" id="speed">
+            <option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option><option value="2">2×</option>
+          </select>
+        </div>
+      </div>
+    </section>
+    <aside>
+      <div class="eyebrow" id="count"></div>
+      <h2 id="question"></h2>
+      <p id="explain"></p>
+      <div class="snippet"><span>PICTURE RECIPE</span><pre id="code"></pre></div>
+      <a id="video" target="_blank" rel="noopener"></a>
+    </aside>
+  </div>
+  <footer><span>Hans Schenker &amp; ChatGPT (OpenAI) · RxJS 7.8.2</span>
+    <div><a target="_blank" rel="noopener" href="https://github.com/hansschenker/rxjs-animations/blob/main/docs/pict-and-rxjs.md">Analysis ↗</a>
+    <a target="_blank" rel="noopener" href="https://docs.racket-lang.org/rhombus-pict/index.html">Pict manual ↗</a></div>
+  </footer>
+</main>
+<script>/*BUNDLE*/</script>
+</body></html>

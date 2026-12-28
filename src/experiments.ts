@@ -1,6 +1,6 @@
 import {
   animate, beside, end, find, keyed, lift, magicMove, overlay, playThenReverse,
-  replace, resize, rotate, scale, sequence, shape, shift, smooth, stack, start, svgOf,
+  replace, resize, rotate, scale, sequence, shape, shift, smooth, stack, start, svgOf, timeline, rebuildable,
   type Cue, type Frame, type Picture
 } from './picture.js'
 import { blend, blue, coral, fish, gold, mint, spin, tank, tankExperiment } from './aquarium.js'
@@ -55,9 +55,23 @@ export function schools() {
   const arc = stack(48, beside(125,a,d), beside(70,b,c,e,f))
   return { schools, leaders, arc }
 }
+// A custom path is a user function over the keyed result. The leaders and
+// followers take different routes to avoid hiding each other as they cross.
+function swim(move: Picture, offsets: Record<string, number>): Picture {
+  return rebuildable('swim', [move], ([p]) => timeline('swim', p.extents, cue => {
+    const f = p.at(cue)
+    const bend = 4 * cue.n * (1 - cue.n)
+    return { ...f, parts: f.parts.map(part => ({
+      ...part, y: part.y + (offsets[part.key!] ?? 0) * bend
+    })) }
+  }))
+}
 function moveDemo(): Experiment {
   const { schools: first, leaders, arc } = schools()
-  const move = sequence(magicMove(first, leaders, 2300), magicMove(leaders, arc, 2100))
+  const move = sequence(
+    swim(magicMove(first, leaders, 2300), {D:-98, B:8, C:63, E:-27, F:28}),
+    swim(magicMove(leaders, arc, 2100), {D:-54, B:34, C:21, E:12, F:6})
+  )
   const scene = lift('follow', [move], ([f]) => {
     const a = find(f, 'A')!, d = find(f, 'D')!
     const pos = (p: typeof a) => `${p.x},${p.y}`
@@ -70,7 +84,7 @@ function moveDemo(): Experiment {
   return {
     title: 'Magic Move', question: 'Where did each fish go?',
     explanation: 'Describe three layouts. Each fish keeps its key as it moves. The dashed line finds the two leaders in the current frame and follows them, even when the school changes shape.',
-    code: 'sequence(\n  magicMove(schools, row, 2300),\n  magicMove(row, arc, 2100)\n)\n\nfind(frame, "D")',
+    code: 'const move = magicMove(\n  schools, row, 2300\n)\n\nswim(move, offsets)\nfind(frame, "D")',
     stages: ['Leaders first', 'Two rows'], seconds: 648, scene
   }
 }

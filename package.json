@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "check": "tsc --noEmit",
-    "test": "tsc && node --test test/*.test.mjs",
+    "test": "tsc && node bundle.mjs && node --test test/*.test.mjs",
     "build": "tsc && node bundle.mjs"
   },
   "dependencies": { "rxjs": "7.8.2", "tslib": "2.8.1" },
