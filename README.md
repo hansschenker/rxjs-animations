@@ -6,6 +6,8 @@
 
 Can we express the ideas behind Rhombus Pict in RxJS? **Yes.** Think of a fish, a school of fish and a school inside a tank. Each result is still a picture. The same functional idea runs through RxJS. After we transform or combine Observable sequences, we have another Observable sequence we can use in the next computation.
 
+**[Pict and RxJS as functional DSLs · Interactive lesson](https://netxpert.ch/rxjs-deep-dive-course-gpt/pict-and-rxjs/)** · [Open the worksheet with all five experiments](https://netxpert.ch/rxjs-deep-dive-course-gpt/pict-and-rxjs/#worksheet)
+
 [Open the RxJS Animation Lab](https://netxpert.ch/rxjs-animations/) · [Read the analysis](docs/pict-and-rxjs.md) · [Compare Pict and TypeScript](docs/pict-reference.md) · [Study the source](src) · [Inspect the tests](test)
 
 ## Essential Statement

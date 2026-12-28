@@ -4,6 +4,8 @@
 
 Yes, we can express the central examples as an embedded language in TypeScript and play them with RxJS. The example that decides the design is a tank that becomes too small.
 
+Follow the [interactive lesson on Pict and RxJS as functional DSLs](https://netxpert.ch/rxjs-deep-dive-course-gpt/pict-and-rxjs/) to compare two turning fish. In the [worksheet](https://netxpert.ch/rxjs-deep-dive-course-gpt/pict-and-rxjs/#worksheet), predict what will happen in each of the five experiments, then play the animation to check your answer.
+
 ## 1 · Intuition — why a sea urchin matters
 
 In [Oliver Flatt’s talk at 8:50](https://www.youtube.com/watch?v=TyJv8ewUVvM&t=530s), a function measures a fish and builds a tank. Later someone replaces the fish with a sea urchin. The replacement works. The spines stick out.
